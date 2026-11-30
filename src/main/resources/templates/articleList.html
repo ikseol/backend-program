@@ -14,12 +14,17 @@
 
     <div class="container">
         <div class="row-6" th:each="article : ${articles}"> <!--     이  div 태그를 articles의 길이만큼 반복       -->
-            <div class="card">
+            <div class="card" th:object="${article}">
+<!--                *{}로 접근하기 위해서  모두를 두르고 있는 태그 위에 th:object로 객체를 지정하고
+                    아래에서 ${article.tltle} 말고 *{title} 형식으로 접근 가능.-->
                 <div class="card-header"></div>
                 <div class="card-body">
-                    <h5 class="card-title" th:text="${article.title}"></h5>
-                    <p  class="card-text" th:text="${article.content}"></p>
-                    <a href="" class="btn btn-primary">보러가기</a>
+<!--                                  private인데 접근 가능한 이유 : 내부적으로 get 메소드 호출. DTO에 Get메소드가 없으면 작동 불가능.-->
+                    <h5 class="card-title" th:text="*{title}"></h5>
+                    <p  class="card-text" th:text="*{content}"></p>
+                    <a th:href="@{/articles/{id}(id=*{id})}" class="btn btn-primary">보러가기</a>
+<!--                   동적 링크 th:href   @{url}  동적으로 변하는 url은 {id}형식으로 표시 (id=${article.id}) id 에 무슨 값이 들어갈지 -->
+<!--                    상세보기 처리하는 컨트롤러 메소드가 안 만들어져 있으니 구현 해야함. -->
                 </div>
             </div>
         </div>

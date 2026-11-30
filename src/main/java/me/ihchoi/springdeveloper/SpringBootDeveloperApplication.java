@@ -2,8 +2,11 @@ package me.ihchoi.springdeveloper;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.data.jpa.repository.config.EnableJpaAuditing;
 
 @SpringBootApplication // @어노테이션으로 이 부분이 스프링부트의 시작이라는것을 명시함. 반드시 필요
+
+@EnableJpaAuditing // 
 public class SpringBootDeveloperApplication {
     public static void main(String[] args) {
         // 이 라인이 실행되면, 스프링 부트가 실행됨. 무조건 제일 먼저 작성 해야 함

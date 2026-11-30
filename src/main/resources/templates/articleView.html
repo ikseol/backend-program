@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<!-- 타임리프 네임스페이스는 안 달아도 작동함. -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>블로그 글 상세보기</title>
+    <!-- Bootstrap CSS 라이브러리 사용 npm install 로 사용 or CDN으로 포함시키기(URL로 접근) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body>
+    <div class="p-5 mb-5 text-center bg-light">
+        <h1 class="mb-3">My Blog</h1>
+        <h4 class="mb-3">블로그에 오신 것을 환영합니다.</h4>
+    </div>
+    <div class="container mt-5">
+        <div class="row">
+            <div class="col-lg-8">
+                <article th:object="${article}">
+                    <header class="mb-4">
+                        <h1 class="fw-bolder mb-1" th:text="*{title}"></h1>
+                        <div class="text-muted fst-italic mb-2">2026-11-30</div>
+<!--                        게시글이 등록된 날짜를 가져와서 등록하려고 함. -> 현재 DB에 그런 칼럼 없음 -> Article엔티티 수정해서 칼럼 만들어야 함.-->
+                    </header>
+                    <section class="mb-5">
+                        <p class="fs-5 mb-4" th:text="*{content}"></p>
+                    </section>
+                    <button type="button" class="btn btn-primary btn-sm">수정</button>
+                    <button type="button" class="btn btn-secondary btn-sm">삭제</button>
+                </article>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
