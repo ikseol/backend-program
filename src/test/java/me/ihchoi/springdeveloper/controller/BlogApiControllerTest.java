@@ -121,7 +121,7 @@ public class BlogApiControllerTest {
         // 즉 json 최상위 아래에 있는 title의 값(.value)이 위에서 저장한 title의 값과 같은가? content 도 동일한 검증 진행
     }
 
-    @DisplayName("테스트 3 - updateArticle - 글 수정 테스트")
+    @DisplayName("테스트 3 - updateArticle - 글 수정 테스트") //
     @Test
     public void updateArticle() throws Exception {
         // 1. Given 준비
