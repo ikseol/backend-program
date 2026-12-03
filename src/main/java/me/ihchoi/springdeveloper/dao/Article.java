@@ -5,6 +5,7 @@ import lombok.*;
 import me.ihchoi.springdeveloper.dto.ArticleUpdateRequest;
 import org.antlr.v4.runtime.misc.NotNull;
 import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import java.time.LocalDateTime;
@@ -33,7 +34,7 @@ public class Article{
     @Column(nullable = false)
     private String content; // Not Null
 
-    @CreatedDate
+    @CreatedDate // 객체가 생성된 시간이 자동으로 들어가는 어노테이션
     @Column(name="created_at")
     private LocalDateTime createdAt;
     // 게시글이 등록될 때 시간을 안 줘도 현재 시간이 자동으로 들어가게 처리하는 법.
@@ -44,6 +45,10 @@ public class Article{
     // 3. 프로젝트 전체에 대하여 Auditing 기능 키기 -> 스프링부트 시작하는 클래스에 @EnableJpaAuditing 을 추가.
     //  ㄴ 엔티티에 대한 감지를 하기 때문에 date.sql의 sql 실행은 감지 안 함.   -> 포스트맨 등으로 등록시에는 감지
     // 현재 DTO가 변경된 아티클 반영 불가능. -> 다음에는 DTO 수정 + html에 날짜 동적으로 표시
+
+    @LastModifiedDate // 객체의 마지막 수정 일시를 자동으로 저장하는 어노테이션
+    @Column(name="updated_at")
+    private LocalDateTime updatedAt;
 
     @Builder
     public Article(String title, String content){

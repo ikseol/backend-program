@@ -21,7 +21,7 @@
                 <div class="card-body">
 <!--                                  private인데 접근 가능한 이유 : 내부적으로 get 메소드 호출. DTO에 Get메소드가 없으면 작동 불가능.-->
                     <h5 class="card-title" th:text="*{title}"></h5>
-                    <p  class="card-text" th:text="*{content}"></p>
+<!--                    <p  class="card-text" th:text="*{content}"></p>-->
                     <a th:href="@{/articles/{id}(id=*{id})}" class="btn btn-primary">보러가기</a>
 <!--                   동적 링크 th:href   @{url}  동적으로 변하는 url은 {id}형식으로 표시 (id=${article.id}) id 에 무슨 값이 들어갈지 -->
 <!--                    상세보기 처리하는 컨트롤러 메소드가 안 만들어져 있으니 구현 해야함. -->

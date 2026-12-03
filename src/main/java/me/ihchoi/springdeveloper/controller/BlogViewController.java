@@ -3,12 +3,14 @@ package me.ihchoi.springdeveloper.controller;
 
 import lombok.RequiredArgsConstructor;
 import me.ihchoi.springdeveloper.dao.Article;
+import me.ihchoi.springdeveloper.dto.ArticleResponse;
 import me.ihchoi.springdeveloper.dto.ArticleViewResponse;
 import me.ihchoi.springdeveloper.service.BlogService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
 import java.util.Optional;
@@ -60,5 +62,21 @@ public class BlogViewController {
         //                                        ArticleViewResponse 로 변환해서 model에 전달.
 
         return "articleView";
+    }
+
+    // 글 수정 요청 처리 + 글 등록할때도 동일하게 사용  == requestParam에 아이디가 없으면 새글등록, 있으면 수정요청
+    @GetMapping("/new-article")
+    public String newArticle(@RequestParam(required = false) Long id, Model model) {
+    //                                required = false  -> RequestParam이 중복이여도 ok
+
+        if (id == null) { // 새로운 블로그 글 등록 페이지 요청
+            model.addAttribute("article", new ArticleViewResponse());
+            // new ArticleResponse() 오류나는 이유 : 매개변수 없는 생성자가 없어서. -> NoArgsC... 추가
+        } else { // 기존 글 변경
+            Article article = blogService.findById(id);
+            model.addAttribute("article", new ArticleViewResponse(article) );
+        }
+
+        return "newArticle";
     }
 }

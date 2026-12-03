@@ -19,19 +19,37 @@
         <div class="row">
             <div class="col-lg-8">
                 <article th:object="${article}">
+                    <input type="hidden" id="article-id" th:value="*{id}">
                     <header class="mb-4">
                         <h1 class="fw-bolder mb-1" th:text="*{title}"></h1>
-                        <div class="text-muted fst-italic mb-2">2026-11-30</div>
+                        <div class="text-muted fst-italic mb-2" th:text="|등록일자 : *{#temporals.format(createdAt, 'yyyy-MM-dd  HH:mm:ss')}|"></div>
 <!--                        게시글이 등록된 날짜를 가져와서 등록하려고 함. -> 현재 DB에 그런 칼럼 없음 -> Article엔티티 수정해서 칼럼 만들어야 함.-->
+<!--                        #temporals.format(날짜를인자로줌, "포맷지정") 해주면 날짜를 보기 쉬운 포멧으로 볼 수 있고.-->
+<!--                        th:text="*{ 등록일자 : #temporals.format(createdAt, 'yyyy-MM-dd  HH:mm:ss')}-->
+<!--                        식과 문자는 섞어서 쓸 수 없음. 하지만 | | 로 감싸주면 문자와 식을 동시에 쓸 수 있음.-->
                     </header>
                     <section class="mb-5">
                         <p class="fs-5 mb-4" th:text="*{content}"></p>
                     </section>
-                    <button type="button" class="btn btn-primary btn-sm">수정</button>
-                    <button type="button" class="btn btn-secondary btn-sm">삭제</button>
+<!--                    수정버튼은 get요청으로 수정 창을 띄워야 함 . -> onclick으로 직접 요청을 보내서 가능-->
+<!--                    요청 url = /new-article?id=3 이런 식의 url을 동적으로 받아야 함.   + 텍스트와 동시에 쓰기때문에 | | 로 감싸줘야함
+                        타임리프의 온클릭 이벤트가 작동하면 |location.href='@{/new-article?id={articleId}(articleId=*{id})}'| 을 실행하라는 뜻
+                        하면 저 주소로 요청이 들어왔을 떄 블로그 뷰 컨트롤러에서 처리-->
+                    <button th:onclick="|location.href='@{/new-article?id={articleId}(articleId=*{id})}'|"
+                            type="button" class="btn btn-primary btn-sm">수정</button>
+                    <button id="delete-btn" type="button" class="btn btn-secondary btn-sm">삭제</button>
+                    <!--                  HTML에서 요청을 보내는 법 : form 태그 문제 : POST, GET 요청밖에 못 보냄.  수정(put,patch) 삭제(delete)는 미지원.-->
+                    <!--                    <form action="url" method='get'/> 형식 -->
+                    <!--                  그럴 때는? JS 함수로 이벤트 핸들러를 등록해서 문제를 해결할 수 있다. -->
                 </article>
             </div>
         </div>
     </div>
+
+    <script src="/js/article.js"></script>
+<!--js폴더 경로 : resources/static/js/article.js-->
+<!-- 스크립트가 아래에 위치하는 이유 : html 돔 생성이 끝나기 전에 스크립트를 실행하면 곤란함 에러 발생-->
+<!-- 위에 넣고 싶다면 문법이 따로 있음. -->
+
 </body>
 </html>
