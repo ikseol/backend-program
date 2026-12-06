@@ -13,6 +13,10 @@
     </div>
 
     <div class="container">
+        <button type="button" id="create-btn"
+                th:onclick="|location.href='@{/new-article}'|"
+                class="btn btn-secondary btn-sm mb-3">글 등록</button>
+<!--        글 생성 버튼 추가-->
         <div class="row-6" th:each="article : ${articles}"> <!--     이  div 태그를 articles의 길이만큼 반복       -->
             <div class="card" th:object="${article}">
 <!--                *{}로 접근하기 위해서  모두를 두르고 있는 태그 위에 th:object로 객체를 지정하고
